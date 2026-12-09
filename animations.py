@@ -80,3 +80,64 @@ class Attention(Scene):
         self.play(cells[5].animate.set_fill(YELLOW,.8))
         arrows=VGroup(*[Line(cells[5].get_center(),c.get_center(),color=YELLOW,stroke_width=1+(i%4)) for i,c in enumerate(cells) if i!=5])
         self.play(Create(arrows));self.play(Write(Text("Attention : pondérer les relations",font_size=26).to_edge(DOWN)));self.wait(2)
+
+# Detailed pedagogical scenes, replacing the short introductory architecture scenes.
+def apple_art(mask=False):
+    fruit=VGroup(Circle(radius=.47,fill_color=WHITE if mask else RED,fill_opacity=1,stroke_width=0).shift(LEFT*.22),Circle(radius=.47,fill_color=WHITE if mask else RED,fill_opacity=1,stroke_width=0).shift(RIGHT*.22))
+    if not mask: fruit.add(Line(UP*.35,UP*.72,color=GOLD,stroke_width=6),Ellipse(width=.45,height=.2,color=GREEN,fill_opacity=1).shift(UP*.65+RIGHT*.2))
+    return VGroup(Square(1.7,fill_color=BLACK if mask else "#DCE7DF",fill_opacity=1,stroke_width=1),fruit)
+def maps(n=3,size=1.1):
+    return VGroup(*[Square(size,fill_color=TEAL,fill_opacity=.3,stroke_color=TEAL).shift(RIGHT*i*.12+UP*i*.12) for i in range(n)])
+def caption(scene,text):
+    t=Text(text,font_size=25).to_edge(DOWN)
+    scene.play(FadeIn(t));return t
+def arrow(a,b,color=WHITE):
+    return Arrow(a.get_right(),b.get_left(),buff=.12,color=color)
+class EncoderClassifier(Scene):
+    def construct(self):
+        self.play(Write(Text("CNN : encodeur + classificateur",font_size=38).to_edge(UP)))
+        im=apple_art().shift(LEFT*5)
+        self.play(FadeIn(im))
+        filt=VGroup(*[VGroup(Square(.32,stroke_width=1),Text(str(v),font_size=13)) for v in [-1,0,1,-1,0,1,-1,0,1]]).arrange_in_grid(3,3,buff=0).move_to(im)
+        self.play(FadeIn(filt));self.play(filt.animate.shift(RIGHT*.35),filt.animate.shift(DOWN*.2)) if False else self.play(filt.animate.shift(RIGHT*.35+DOWN*.2))
+        f=maps().shift(LEFT*2.7);self.play(FadeOut(filt),GrowArrow(arrow(im,f)),FadeIn(f))
+        t=caption(self,"Le filtre extrait une carte de caractéristiques.");self.wait();self.play(FadeOut(t))
+        layers=VGroup(f,maps(4,.85).shift(LEFT*.7),maps(5,.6).shift(RIGHT*1.1))
+        for a,b in zip(layers,layers[1:]):self.play(GrowArrow(arrow(a,b)),FadeIn(b))
+        enc=SurroundingRectangle(layers,color=TEAL,buff=.25);self.play(Create(enc),Write(Text("Encodeur",font_size=24,color=TEAL).next_to(enc,UP)))
+        head=stage("Classificateur",PURPLE).scale(.8).shift(RIGHT*3.1)
+        result=VGroup(Text("Pomme",font_size=25,color=GREEN),Text("0,92",font_size=24)).arrange(DOWN).shift(RIGHT*5.4)
+        self.play(GrowArrow(arrow(layers[-1],head)),FadeIn(head));self.play(GrowArrow(arrow(head,result)),FadeIn(result))
+        t=caption(self,"Exemple de prédiction : classe pomme.");self.wait();self.play(FadeOut(t))
+        t=caption(self,"Erreur → rétropropagation → mise à jour des filtres")
+        for obj in [head,*reversed(list(layers))]:self.play(Indicate(obj,color=YELLOW),run_time=.6)
+        self.wait(2)
+class UNet(Scene):
+    def construct(self):
+        self.play(Write(Text("U-Net : segmentation pixel par pixel",font_size=36).to_edge(UP)))
+        im=apple_art().scale(.8).move_to([-5.4,1,0]);out=apple_art(True).scale(.8).move_to([5.4,1,0])
+        n=VGroup(maps(2,1.1),maps(3,.8),maps(4,.55),maps(3,.8),maps(2,1.1))
+        for o,xy in zip(n,[(-3.5,1),(-1.9,-.3),(0,-1.5),(1.9,-.3),(3.5,1)]):o.move_to([*xy,0])
+        self.play(FadeIn(im))
+        seq=[im,*n,out]
+        for a,b in zip(seq,seq[1:]):self.play(GrowArrow(Arrow(a.get_center(),b.get_center(),buff=.65)),FadeIn(b),run_time=.65)
+        for a,b in [(n[0],n[4]),(n[1],n[3])]:self.play(Create(CurvedArrow(a.get_top(),b.get_top(),angle=-PI/3,color=YELLOW)))
+        t=caption(self,"Encodeur → décodeur ; les connexions préservent les détails.");self.wait();self.play(FadeOut(t))
+        t=caption(self,"Comparer le masque prédit au masque annoté.")
+        for o in reversed(list(n)):self.play(Indicate(o,color=YELLOW),run_time=.5)
+        self.wait(2)
+class YOLO(Scene):
+    def construct(self):
+        self.play(Write(Text("YOLO : détecter les objets",font_size=38).to_edge(UP)))
+        im=apple_art().shift(LEFT*5)
+        n=VGroup(maps(3,1),maps(4,.8),stage("Neck",PURPLE).scale(.75),stage("Tête",ORANGE).scale(.75))
+        for o,x in zip(n,[-2.8,-1,1.1,3]):o.shift(RIGHT*x)
+        self.play(FadeIn(im))
+        seq=[im,*n]
+        for a,b in zip(seq,seq[1:]):self.play(GrowArrow(arrow(a,b)),FadeIn(b),run_time=.6)
+        result=apple_art().scale(.85).shift(RIGHT*5.3);box=SurroundingRectangle(result[1],color=GREEN,buff=.05);label=Text("Pomme 0,92",font_size=16,color=GREEN).next_to(box,UP,buff=.05)
+        self.play(GrowArrow(arrow(n[-1],result)),FadeIn(result),Create(box),Write(label))
+        t=caption(self,"Backbone : features ; neck : fusion ; tête : classe et boîte.");self.wait();self.play(FadeOut(t))
+        t=caption(self,"Erreur de localisation et de classe : mise à jour du réseau.")
+        for o in reversed(list(n)):self.play(Indicate(o,color=YELLOW),run_time=.5)
+        self.wait(2)
