@@ -29,9 +29,13 @@ jobs:
           pip install manim
       - name: Render scenes
         run: |
-          manim -ql animations.py Regression CNN Validation
+          manim -ql animations.py Regression CNN Validation EncoderClassifier UNet YOLO Attention
           mkdir -p site/videos
           cp media/videos/animations/480p15/*.mp4 site/videos/
+      - name: Fetch educational photographs
+        run: |
+          pip install requests pillow
+          python photos.py
       - uses: actions/configure-pages@v5
         with:
           enablement: true
