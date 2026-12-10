@@ -2,7 +2,7 @@ import requests, pathlib, json
 from PIL import Image
 from io import BytesIO
 out=pathlib.Path('site/photos');out.mkdir(parents=True,exist_ok=True)
-queries={'zebra':'plains zebra photograph','plane':'airplane in flight photograph','fruit':'apples fruit photograph','bird0':'Alcedo atthis France photograph','bird1':'Alcedo atthis Japan photograph','bird2':'Alcedo atthis India photograph'}
+queries={'giraffe':'giraffe animal photograph','zebra':'plains zebra photograph','plane':'airplane in flight photograph','fruit':'apples fruit photograph','bird0':'Alcedo atthis France photograph','bird1':'Alcedo atthis Japan photograph','bird2':'Alcedo atthis India photograph'}
 session=requests.Session();session.headers['User-Agent']='AI-Learning-Lab educational site (github.com/hereariim/AI-Learning-Lab)'
 credits={}
 for key,q in queries.items():
