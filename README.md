@@ -51,3 +51,18 @@ Les laboratoires et certaines performances du site sont des illustrations pédag
 - `classification.ipynb` : notebook des TP.
 
 **Commencer le cours : https://hereariim.github.io/AI-Learning-Lab/**
+
+
+## Dashboard enseignant — sessions live
+
+[Ouvrir le dashboard](https://hereariim.github.io/AI-Learning-Lab/dashboard.html)
+
+Configuration initiale (enseignant) :
+1. Créer un projet dans https://console.firebase.google.com/ et enregistrer une application Web.
+2. Activer Cloud Firestore et publier les règles du fichier [firestore.rules](firestore.rules).
+3. Dans Authentication, activer Email/Password et Anonymous. Créer un utilisateur enseignant dans la console (ne pas partager son mot de passe).
+4. Ajouter hereariim.github.io aux domaines autorisés si nécessaire.
+5. Ouvrir le dashboard, renseigner project ID, Web API key et les identifiants enseignant, puis créer un code de session aléatoire.
+6. Communiquer aux groupes uniquement project ID, Web API key et code de session. Les étudiants utilisent un pseudonyme et lancent leur notebook.
+
+Les scores sont déclarés par les notebooks, non certifiés par un serveur d'évaluation. Ne pas utiliser pour une notation sécurisée. Les courbes sont mises à jour à chaque epoch. Le TP détection COCO128 ne dispose pas de test indépendant : seuls les scores de démonstration sont transmis. Les notebooks fonctionnent aussi sans session live. Ne pas publier de données nominatives.
