@@ -180,7 +180,7 @@ function batchOptimum(batch){const mean=batch.reduce((a,item)=>a+(item.y?item.x[
 function batchCost(w,batch){const target=batchOptimum(batch);return .04+.28*(w-target)**2}
 function drawBatchGradient(s,q){
  const target=batchOptimum(q.sb),before=s.phase===3&&s.lastStep?s.lastStep.scalar:s.scalar;
- const lo=-1,hi=5,x=t=>42+280*(t-lo)/(hi-lo),y=v=>112-88*v/8;
+ const radius=Math.max(1.2,Math.abs(before-target)*1.25),lo=target-radius,hi=target+radius,x=t=>42+280*(t-lo)/(hi-lo),topCost=batchCost(hi,q.sb),y=v=>112-88*(v-.04)/Math.max(.000001,topCost-.04);
  const path=Array.from({length:81},(_,i)=>{let t=lo+(hi-lo)*i/80;return (i?'L':'M')+x(t)+' '+y(batchCost(t,q.sb))}).join(' ');
  const a=batchCost(before,q.sb),b=batchCost(target,q.sb);
  $('gradient-steps').innerHTML='<path d="'+path+'" fill="none" stroke="#168c79" stroke-width="2.5"/><path d="M'+x(before)+' '+y(a)+' L'+x(target)+' '+y(b)+'" stroke="#e47745" stroke-width="2" marker-end="url(#gd-arrow)"/><circle cx="'+x(before)+'" cy="'+y(a)+'" r="5" fill="#407bd4"/><circle cx="'+x(target)+'" cy="'+y(b)+'" r="5" fill="#e47745"/><text x="42" y="12" font-size="10" fill="#407bd4">Départ : '+decimal(a,4)+'</text><text x="190" y="12" font-size="10" fill="#b65c30">Minimum : '+decimal(b,4)+'</text>';
