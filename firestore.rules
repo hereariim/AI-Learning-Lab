@@ -9,7 +9,7 @@ service cloud.firestore {
    match /runs/{run} {
     allow read: if request.auth != null && get(/databases/$(database)/documents/sessions/$(session)).data.owner == request.auth.uid;
     allow create, update: if request.auth != null && exists(/databases/$(database)/documents/sessions/$(session)) && request.resource.data.uid == request.auth.uid && (resource == null || resource.data.uid == request.auth.uid) && request.resource.data.group is string && request.resource.data.group.size() <= 80 && request.resource.data.history is list && request.resource.data.history.size() <= 100;
-    allow delete: if false;
+    allow delete: if request.auth != null && request.auth.token.firebase.sign_in_provider == 'password' && get(/databases/$(database)/documents/sessions/$(session)).data.owner == request.auth.uid;
    }
   }
  }
