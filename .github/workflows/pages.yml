@@ -22,16 +22,6 @@ jobs:
         with:
           python-version: '3.11'
       - run: mkdir -p site && cp index.html site/
-      - name: Install Manim
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y libcairo2-dev libpango1.0-dev ffmpeg texlive-latex-base texlive-latex-extra dvisvgm
-          pip install manim
-      - name: Render scenes
-        run: |
-          manim -ql animations.py Regression CNN Validation EncoderClassifier UNet YOLO Attention
-          mkdir -p site/videos
-          cp media/videos/animations/480p15/*.mp4 site/videos/
       - name: Fetch educational photographs
         run: |
           pip install requests pillow
