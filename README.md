@@ -34,6 +34,7 @@ Le site constitue le support principal du cours. Il rassemble les explications, 
 ## Travaux pratiques
 
 - [Teachable Machine](https://teachablemachine.withgoogle.com/) : première expérience de classification.
+- [Dataset Teachable Machine](https://drive.google.com/drive/folders/1pLU6m-4T3JIteHS2Hq6wYQMYbpq1UyAM?usp=sharing) : Cat and dog dataset
 - [Notebook Google Colab — Classification d’images](https://colab.research.google.com/github/hereariim/AI-Learning-Lab/blob/main/classification.ipynb) : entraînement d’un CNN, réglage des hyperparamètres et comparaison des stratégies d’apprentissage.
 - Travail en équipes : transfer learning seul, data augmentation seule, puis combinaison des deux techniques avec réglage des hyperparamètres.
 - Comparaison finale : CNN et Vision Transformer sur un protocole commun.
