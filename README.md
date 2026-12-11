@@ -7,6 +7,8 @@ Herearii Metuarea
 
 ➡️ **[Ouvrir le site interactif AI Learning Lab](https://hereariim.github.io/AI-Learning-Lab/)**
 
+➡️ **[Ouvrir le dashboard enseignant — CNN, U-Net et YOLO](https://hereariim.github.io/AI-Learning-Lab/dashboard.html)**
+
 Le site constitue le support principal du cours. Il rassemble les explications, les animations Manim, les laboratoires interactifs et les liens vers les travaux pratiques.
 
 ## Objectifs pédagogiques
